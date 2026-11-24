@@ -1,0 +1,61 @@
+body {
+font-family: "Times New Roman", Times, serif;
+background-color: AliceBlue;
+padding: 30px;
+max-width: 1200px;
+margin: 0 auto;
+}
+
+h1 {
+color: midnightblue;
+;
+text-align: center;
+}
+
+p {
+    font-size: 16px;
+    font-style: normal;
+}
+
+section {
+    background-color: white;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+}
+
+button {
+    background-color: lightsteelblue;
+    padding: 10px 15px;
+    border-radius: 7px;
+}
+
+input[type="text"] {
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid LightSteelBlue;
+
+}
+
+@media (max-width: 600px) {
+body {
+    padding: 12px;
+
+}
+section {
+    padding: 15px;
+}}
+
+.dark-mode {
+    background-color: black;
+    color: white;
+}
+
+.dark-mode section {
+    background-color: #333;
+    color: white;
+}
+
+.dark-mode h1 {
+    color: lightblue;
+}
