@@ -118,3 +118,56 @@ section {
     color: white;
     border-radius: 8px;
 }
+
+#search-vehicle {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 20px;
+    background-color: #263b71;
+    color: white;
+    border-radius: 8px;
+}
+
+#api-status {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 20px;
+    background-color: #f6f7fa;
+    color: #475569;
+    border-radius: 8px;
+    border: 1px solid LightSteelBlue;    
+}
+
+#form-error,
+#estimate-error {
+    color: #991b1b;
+    background-color: #fbeaea;
+    border: 1px solid #efcaca;
+    border-radius: 8px;
+    padding: 12px;
+}
+
+#form-error:empty,
+#estimate-error:empty {
+    display: none;
+}
+
+.result-negative {
+    background-color: #fbeaea;
+    color: #991b1b;
+}
+
+.result-positive {
+    background-color: #e7f5e9;
+    color: #166534;
+}
+
+.result-zero {
+    background-color: #fff4d6;
+    color: #92400e;
+}
+
+.result-pending {
+    background-color: #f1f3f5;
+    color: #475569;
+}
