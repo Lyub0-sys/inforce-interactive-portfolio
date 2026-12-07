@@ -20,9 +20,45 @@ const totalCostButton = document.getElementById("total-cost");
 // ========================================
 // 2. FORM VALIDATION
 // ========================================
+function validateForm() {
+    if (discountInput.value === "") {
+        formError.textContent = "Please enter a discount value.";
+        return false;
+    }
+    if (inspectionCostInput.value === "") {
+        formError.textContent = "Please enter an inspection cost.";
+        return false;
+    }
+    formError.textContent = "";
+    return true;
+}
 
 // ========================================
 // 3. DATA COLLECTION AND STORAGE
+
+function collectFormData() {
+    const make = makeInput.value;
+    const model = modelInput.value;
+    const mechanicNotes = theMechanic.value;
+    const discount = Number(discountInput.value);
+    const inspectionCost = Number(inspectionCostInput.value);
+    const repairCostText = overhaulCostInput.value;
+    let repairCost = null;
+if (repairCostText !== "") {
+   repairCost = Number(repairCostText);
+}
+const formData = {
+    make: make,
+    model: model,
+    mechanicNotes: mechanicNotes,
+    discount: discount,
+    inspectionCost: inspectionCost,
+    repairCost: repairCost
+
+};
+return formData;
+
+}
 // ========================================
 
 // ========================================
@@ -30,7 +66,16 @@ const totalCostButton = document.getElementById("total-cost");
 // ========================================
 
 // ========================================
-// 5. EVENT LISTENERS
+            // 5. EVENT LISTENERS
+
+inspectionForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+    if (validateForm()) {
+        console.log("Form submitted");
+    }
+});
+
+
 // ========================================
 
 // ========================================
