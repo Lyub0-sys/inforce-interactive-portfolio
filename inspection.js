@@ -95,8 +95,13 @@ function collectFormData() {
 inspectionForm.addEventListener("submit", function(event) {
     event.preventDefault();
 
+    // Call validateForm() from Section 3.2 and check its result
     if (validateForm()) {
         console.log("Form submitted");
+
+    // Call collectFormData() from Section 4.2 and store the returned object
+        const formData = collectFormData();
+        console.log(formData);
     }
 });
 
