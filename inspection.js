@@ -102,6 +102,8 @@ inspectionForm.addEventListener("submit", function(event) {
     // Call collectFormData() from Section 4.2 and store the returned object
         const formData = collectFormData();
         console.log(formData);
+        localStorage.setItem("inspectionData", JSON.stringify(formData));
+        window.location.href = "estimate.html";
     }
 });
 
