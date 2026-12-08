@@ -40,16 +40,12 @@ const overhaulCostInput = document.getElementById("overhaul-cost");
 // --- 3.2 Form Validation - validateForm() ---
 
 function validateForm() {
-    if (discountInput.value === "") {
-        formError.textContent = "Please enter a discount value.";
+    if (discountInput.value ==="") {
+        formError.textContent = "Pleace enter a discount value";
         return false;
     }
-    if (inspectionCostInput.value === "") {
-        formError.textContent = "Please enter an inspection cost.";
-        return false;
-    }
-    if (overhaulCostInput.value === "") {
-        formError.textContent = "Please enter an overhaul cost.";
+    if (inspectionCostInput.value ==="") {
+        formError.textContent = "Please enter an inspection cost";
         return false;
     }
     formError.textContent = "";
