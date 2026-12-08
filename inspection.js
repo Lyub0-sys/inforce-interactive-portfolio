@@ -48,6 +48,10 @@ function validateForm() {
         formError.textContent = "Please enter an inspection cost.";
         return false;
     }
+    if (overhaulCostInput.value === "") {
+        formError.textContent = "Please enter an overhaul cost.";
+        return false;
+    }
     formError.textContent = "";
     return true;
 }
