@@ -18,6 +18,19 @@ const aiResult = document.getElementById("ai-result");
 
 // ========================================
 // 2. LOAD STORED DATA
+
+const savedData = localStorage.getItem("inspectionData");
+console.log(savedData);
+
+if (savedData !== null) {
+    const inspectionData = JSON.parse(savedData);
+    console.log(inspectionData);
+    resultMake.textContent = inspectionData.make;
+    resultModel.textContent = inspectionData.model;
+    resultMechanic.textContent = inspectionData.mechanicNotes;
+} else {
+    estimateError.textContent = "Няма запазени данни от огледа.";
+}
 // ========================================
 
 // ========================================
