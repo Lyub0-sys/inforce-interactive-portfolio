@@ -22,10 +22,50 @@ const resultDiscount = document.getElementById("result-discount");
 const resultInspection = document.getElementById("result-inspection");
 const resultRepair = document.getElementById("result-repair");
 const resultExpenses = document.getElementById("result-expenses");
-const resultBox = document.getElementById("result-box");
 const resultLabel = document.getElementById("result-label");
 const resultBalance = document.getElementById("result-balance");
 const resultStatus = document.getElementById("result-status");
+
+// --- 2.2 Financial Calculations ---
+function calculateFinancials(data) {
+    const discount = data.discount;
+    const inspectionCost = data.inspectionCost;
+    const repairCost = data.repairCost;
+    if (repairCost === null) {
+        return null
+    }
+    const totalExpenses = inspectionCost + repairCost;
+    const balance = discount - totalExpenses;
+    return {
+        balance: balance,
+        totalExpenses: totalExpenses
+    };
+}
+
+// --- 2.3 Display Financial Results ---
+function displayFinancialResults(data, financialResult) {
+    resultDiscount.textContent = data.discount;
+    resultInspection.textContent = data.inspectionCost;
+    resultRepair.textContent = data.repairCost;
+    if (financialResult === null) {
+    return;
+}
+resultExpenses.textContent = financialResult.totalExpenses;
+resultBalance.textContent = financialResult.balance;
+
+   if (financialResult.balance < 0) { 
+    resultStatus.textContent = "Отстъпката не покрива разходите"
+   }
+
+   else if (financialResult.balance >0) {
+    resultStatus.textContent = "Отстъпката покрива разходите"
+   } 
+   
+    else {
+        resultStatus.textContent = "Отстъпката покрива точно разходите.";
+    }
+}
+
 
 // ========================================
 
@@ -60,7 +100,14 @@ if (savedData !== null) {
     console.log(inspectionData);
 
     // Call displayVehicle() from Section 1.2
-    displayVehicle(inspectionData);
+displayVehicle(inspectionData);
+
+// Call calculateFinancials() from Section 2.2
+const financialResult = calculateFinancials(inspectionData);
+console.log(financialResult);
+
+// Call displayFinancialResults() from Section 2.3
+displayFinancialResults(inspectionData, financialResult);
 } else {
     estimateError.textContent = "Няма запазени данни от огледа.";
 }
