@@ -108,7 +108,42 @@ const aiRecommendationsButton = document.getElementById("AI-recommendations");
 const aiResult = document.getElementById("ai-result");
 
 // --- 4.2 AI Logic ---
-// Предстои
+
+aiRecommendationsButton.addEventListener("click", async function() {
+    const notes = resultMechanic.textContent.trim();
+
+    if (notes === "" || notes.length > 400) {
+        aiResult.textContent = "Няма валидни бележки от механика.";
+        return;
+    }
+
+    aiResult.textContent = "Генериране...";
+    aiRecommendationsButton.disabled = true;
+
+    try {
+        const response = await fetch(
+            "https://inforce-ai-advisor.lyubomir-l.workers.dev/",
+            {
+                method: "POST",
+                body: notes
+            }
+        );
+
+        if (!response.ok) {
+            throw new Error("AI request failed");
+        }
+
+        aiResult.textContent = await response.text();
+    }
+    catch (error) {
+        console.error(error);
+        aiResult.textContent = "AI помощникът временно не е достъпен.";
+    }
+    finally {
+        aiRecommendationsButton.disabled = false;
+    }
+});
+
 
 // ========================================
 // 5. ОБЩА ЛОГИКА
