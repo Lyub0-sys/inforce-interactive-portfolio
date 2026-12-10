@@ -30,11 +30,11 @@ button {
     border-radius: 7px;
 }
 
-input[type="text"] {
+input[type="text"],
+input[type="number"] {
     padding: 10px;
     border-radius: 6px;
     border: 1px solid LightSteelBlue;
-
 }
 
 @media (max-width: 600px) {
@@ -58,4 +58,116 @@ section {
 
 .dark-mode h1 {
     color: lightblue;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.used-stat {
+    text-align: right;
+}
+
+.percent-row {
+    display: flex;
+    justify-content: space-between;
+}
+
+#the-mechanic {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+#total-cost {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 20px;
+    background-color: #263b71;
+    color: white;
+    border-radius: 8px;
+}
+
+.make-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.model-grid {
+    text-align: right;
+}
+
+.price-grid {
+    display: grid;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 20px;
+    text-align: center;
+    background-color: #fbeaea;
+    color: #991b1b;
+    border-radius: 10px;
+}
+
+#AI-recommendations {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 20px;
+    background-color: #263b71;
+    color: white;
+    border-radius: 8px;
+}
+
+#search-vehicle {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 20px;
+    background-color: #263b71;
+    color: white;
+    border-radius: 8px;
+}
+
+#api-status {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 20px;
+    background-color: #f6f7fa;
+    color: #475569;
+    border-radius: 8px;
+    border: 1px solid LightSteelBlue;    
+}
+
+#form-error,
+#estimate-error {
+    color: #991b1b;
+    background-color: #fbeaea;
+    border: 1px solid #efcaca;
+    border-radius: 8px;
+    padding: 12px;
+}
+
+#form-error:empty,
+#estimate-error:empty {
+    display: none;
+}
+
+.result-negative {
+    background-color: #fbeaea;
+    color: #991b1b;
+}
+
+.result-positive {
+    background-color: #e7f5e9;
+    color: #166534;
+}
+
+.result-zero {
+    background-color: #fff4d6;
+    color: #92400e;
+}
+
+.result-pending {
+    background-color: #f1f3f5;
+    color: #475569;
 }

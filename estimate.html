@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+ <html lang="bg">
+  <head>
+    <meta charset="utf-8">
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>Оценка на офертата</title>
+        <link rel = "stylesheet" href = "style.css">
+  </head>
+
+  <body>
+    <h1>Оценка на автомобилната оферта</h1>
+      <a href="index.html">Към началната страница</a> |
+       <a href="inspection.html">Оферта за огледа</a>
+         
+         <div id="estimate-error"></div>
+
+
+     <section>
+        <h2>1. Вашият автомобил</h2>
+        <div class="make-grid">
+           <div>
+            <h3>Марка</h3>
+            <p id="make">-</p>
+         </div>
+        <div class="model-grid">
+            <h3>Модел</h3>
+            <p id="model">-</p>
+         </div>
+        </div>
+        <hr>
+        <h4><b>Установено при огледа:</b></h4>
+        <p id="result-mechanic">-</p>
+
+     </section>
+
+     <section>
+      <h2>2. Финансовата равносметка</h2>
+      <p>Договорена отстъпка</p>
+       <b id ="result-discount">-</b>
+      <p>Цена за огледа</p>
+       <b id ="result-inspection">-</b>
+      <p>Очаквана цена на ремонта</p>
+       <b id ="result-repair">-</b>
+       <br>
+       <p>Общо разходи</p>
+       <b id="result-expenses">-</b>  
+        <div class="price-grid result-pending" id="result-box">
+            <p id="result-label">Крайна разлика</p>
+       <b id="result-balance">-</b>
+        <p id="result-status">Очаква се изчисление</p>
+        </div>
+     </section>
+
+     <section>
+    <h2>3. Какво означава резултатът?</h2>
+
+    <p id="result-explanation">
+    Попълнете данните за автомобила и разходите, за да получите оценка на офертата.</p>
+
+     </section>
+
+     <section>
+    <h2>4. AI помощник</h2>    
+    Какво е добре да уточните с механика?
+    <p><button id="AI-recommendations">Получи AI препоръки</button></p>
+    <div id="ai-result"></div>
+    </section>
+
+    <script src="estimate.js?v=2"></script>
+  </body>
+ </html>

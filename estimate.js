@@ -1,0 +1,142 @@
+// ========================================
+// 1. ВАШИЯТ АВТОМОБИЛ
+// ========================================
+
+// --- 1.1 DOM ELEMENTS ---
+const resultMake = document.getElementById("make");
+const resultModel = document.getElementById("model");
+const resultMechanic = document.getElementById("result-mechanic");
+
+
+// --- 1.2 Display Vehicle ---
+function displayVehicle(data) {
+    resultMake.textContent = data.make;
+    resultModel.textContent = data.model;
+    resultMechanic.textContent = data.mechanicNotes;
+}  
+// ========================================
+// 2. ФИНАНСОВАТА РАВНОСМЕТКА
+
+// --- 2.1 DOM ELEMENTS ---
+const resultDiscount = document.getElementById("result-discount");
+const resultInspection = document.getElementById("result-inspection");
+const resultRepair = document.getElementById("result-repair");
+const resultExpenses = document.getElementById("result-expenses");
+const resultBox = document.getElementById("result-box");
+const resultLabel = document.getElementById("result-label");
+const resultBalance = document.getElementById("result-balance");
+const resultStatus = document.getElementById("result-status");
+
+// --- 2.2 Financial Calculations ---
+function calculateFinancials(data) {
+    const discount = data.discount;
+    const inspectionCost = data.inspectionCost;
+    const repairCost = data.repairCost;
+    if (repairCost === null) {
+        return null
+    }
+    const totalExpenses = Math.round((inspectionCost + repairCost) * 100) / 100;
+    const balance = Math.round((discount - totalExpenses) * 100) / 100;
+    return {
+        balance: balance,
+        totalExpenses: totalExpenses
+    };
+}
+
+// --- 2.3 Display Financial Results ---
+function displayFinancialResults(data, financialResult) {
+    resultDiscount.textContent = data.discount + " €";
+    resultInspection.textContent = data.inspectionCost + " €";
+
+    if (financialResult === null) {
+        resultLabel.textContent = "Незавършена оценка";
+        resultRepair.textContent = "Няма въведена цена";
+        resultStatus.textContent = "Необходима е цена за ремонта";
+        return;
+    }
+
+    resultRepair.textContent = data.repairCost + " €";
+    resultExpenses.textContent = financialResult.totalExpenses + " €";
+    resultBalance.textContent = financialResult.balance + " €";
+
+    if (financialResult.balance < 0) {
+        resultLabel.textContent = "Необходимо доплащане";
+        resultBalance.textContent = Math.abs(financialResult.balance) + " €";
+        resultStatus.textContent = "Отстъпката не покрива разходите";
+        resultBox.classList.replace("result-pending", "result-negative");
+    }
+    else if (financialResult.balance > 0) {
+        resultLabel.textContent = "Спестени средства";
+        resultStatus.textContent = "Отстъпката покрива разходите";
+        resultBox.classList.replace("result-pending", "result-positive");
+    }
+    else {
+        resultLabel.textContent = "Без доплащане и спестяване";
+        resultStatus.textContent = "Отстъпката покрива точно разходите.";
+        resultBox.classList.replace("result-pending", "result-zero");
+    }
+}
+
+
+// ========================================
+
+// ========================================
+// 3. КАКВО ОЗНАЧАВА РЕЗУЛТАТЪТ?// ========================================
+// --- 3.1 DOM ELEMENTS ---
+const resultExplanation = document.getElementById("result-explanation");
+
+// --- 3.2 Display Explanation ---
+function displayExplanation(financialResult) {
+    if(financialResult === null) {
+       resultExplanation.textContent = "Поискайте от механика оферта за ремонта, за да получите пълна финансова оценка.";
+       return;
+    }
+    if(financialResult.balance < 0) {
+      resultExplanation.textContent = "Необходими са още " + Math.abs(financialResult.balance) + " € за покриване на посочените разходи.";
+    }
+    else if(financialResult.balance > 0) {
+        resultExplanation.textContent = "След покриване на огледа и ремонта от договорената отстъпка остават " + financialResult.balance + " €.";    
+    }
+    else {
+        resultExplanation.textContent = "Договорената отстъпка покрива точно разходите за оглед и ремонт. Не остава финансов резерв.";
+    }
+}
+
+// 4. AI ПОМОЩНИК
+// --- 4.1 DOM ELEMENTS ---
+const aiRecommendationsButton = document.getElementById("AI-recommendations");
+const aiResult = document.getElementById("ai-result");
+
+// --- 4.2 AI Logic ---
+// Предстои
+
+// ========================================
+// 5. ОБЩА ЛОГИКА
+
+// --- 5.1 Shared DOM Elements - estimateError ---
+const estimateError = document.getElementById("estimate-error");
+
+// --- 5.2 Load Stored Data ---
+const savedData = localStorage.getItem("inspectionData");
+console.log(savedData);
+
+if (savedData !== null) {
+    const inspectionData = JSON.parse(savedData);
+    console.log(inspectionData);
+
+    // Call displayVehicle() from Section 1.2
+    displayVehicle(inspectionData);
+
+    // Call calculateFinancials() from Section 2.2
+    const financialResult = calculateFinancials(inspectionData);
+    console.log(financialResult);
+
+    // Call displayFinancialResults() from Section 2.3
+    displayFinancialResults(inspectionData, financialResult);
+
+    // Call displayExplanation() from Section 3.2
+    displayExplanation(financialResult);
+}
+    else {
+        estimateError.textContent = "Няма запазени данни от огледа.";
+}
