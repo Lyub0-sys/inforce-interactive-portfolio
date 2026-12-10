@@ -22,6 +22,7 @@ const resultDiscount = document.getElementById("result-discount");
 const resultInspection = document.getElementById("result-inspection");
 const resultRepair = document.getElementById("result-repair");
 const resultExpenses = document.getElementById("result-expenses");
+const resultBox = document.getElementById("result-box");
 const resultLabel = document.getElementById("result-label");
 const resultBalance = document.getElementById("result-balance");
 const resultStatus = document.getElementById("result-status");
@@ -34,8 +35,8 @@ function calculateFinancials(data) {
     if (repairCost === null) {
         return null
     }
-    const totalExpenses = inspectionCost + repairCost;
-    const balance = discount - totalExpenses;
+    const totalExpenses = Math.round((inspectionCost + repairCost) * 100) / 100;
+    const balance = Math.round((discount - totalExpenses) * 100) / 100;
     return {
         balance: balance,
         totalExpenses: totalExpenses
@@ -44,25 +45,32 @@ function calculateFinancials(data) {
 
 // --- 2.3 Display Financial Results ---
 function displayFinancialResults(data, financialResult) {
-    resultDiscount.textContent = data.discount;
-    resultInspection.textContent = data.inspectionCost;
-    resultRepair.textContent = data.repairCost;
+    resultDiscount.textContent = data.discount + " €";
+    resultInspection.textContent = data.inspectionCost + " €";
+    
+    
     if (financialResult === null) {
+    resultRepair.textContent = "Няма въведена цена";
+    resultStatus.textContent = "Необходима е цена за ремонта";
     return;
 }
-resultExpenses.textContent = financialResult.totalExpenses;
-resultBalance.textContent = financialResult.balance;
+resultRepair.textContent = data.repairCost + " €" ;
+resultExpenses.textContent = financialResult.totalExpenses + " €";
+resultBalance.textContent = financialResult.balance + " €";
 
    if (financialResult.balance < 0) { 
-    resultStatus.textContent = "Отстъпката не покрива разходите"
+    resultStatus.textContent = "Отстъпката не покрива разходите";
+    resultBox.classList.replace("result-pending", "resut-negative");
    }
 
    else if (financialResult.balance >0) {
-    resultStatus.textContent = "Отстъпката покрива разходите"
+    resultStatus.textContent = "Отстъпката покрива разходите";
+    resultBox.classList.replace("result-pending", "result-positive");
    } 
    
     else {
         resultStatus.textContent = "Отстъпката покрива точно разходите.";
+        resultBox.classList.replace("result-pending", "result-zero");
     }
 }
 
@@ -75,7 +83,21 @@ resultBalance.textContent = financialResult.balance;
 const resultExplanation = document.getElementById("result-explanation");
 
 // --- 3.2 Display Explanation ---
-// Предстои
+function displayExplanation(financialResult) {
+    if(financialResult === null) {
+       resultExplanation.textContent = "Поискайте от механика оферта за ремонта, за да получите пълна финансова оценка.";
+       return;
+    }
+    if(financialResult.balance < 0) {
+      resultExplanation.textContent = "Необходими са още " + Math.abs(financialResult.balance) + " € за покриване на посочените разходи.";
+    }
+    else if(financialResult.balance > 0) {
+        resultExplanation.textContent = "След покриване на огледа и ремонта от договорената отстъпка остават " + financialResult.balance + " €.";    
+    }
+    else {
+        resultExplanation.textContent = "Договорената отстъпка покрива точно разходите за оглед и ремонт. Не остава финансов резерв.";
+    }
+}
 
 // 4. AI ПОМОЩНИК
 // --- 4.1 DOM ELEMENTS ---
@@ -100,14 +122,18 @@ if (savedData !== null) {
     console.log(inspectionData);
 
     // Call displayVehicle() from Section 1.2
-displayVehicle(inspectionData);
+    displayVehicle(inspectionData);
 
-// Call calculateFinancials() from Section 2.2
-const financialResult = calculateFinancials(inspectionData);
-console.log(financialResult);
+    // Call calculateFinancials() from Section 2.2
+    const financialResult = calculateFinancials(inspectionData);
+    console.log(financialResult);
 
-// Call displayFinancialResults() from Section 2.3
-displayFinancialResults(inspectionData, financialResult);
-} else {
-    estimateError.textContent = "Няма запазени данни от огледа.";
+    // Call displayFinancialResults() from Section 2.3
+    displayFinancialResults(inspectionData, financialResult);
+
+    // Call displayExplanation() from Section 3.2
+    displayExplanation(financialResult);
+}
+    else {
+        estimateError.textContent = "Няма запазени данни от огледа.";
 }
