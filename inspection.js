@@ -17,8 +17,126 @@ const usedPercent = document.getElementById("used");
 
 
 //  --- 1.2 REST API ---
+let registrationRows = null;
+
+async function loadRegistrations() {
+    if (registrationRows !== null) {
+        return registrationRows;
+    }
+
+    const response = await fetch(
+        "https://inforce-vehicle-api.lyubomir-l.workers.dev/registrations"
+    );
+
+    if (!response.ok) {
+        throw new Error("API request failed");
+    }
+
+    const result = await response.json();
+
+    if (result.success !== true ||
+        !Array.isArray(result.data) ||
+        !Array.isArray(result.data[0]) ||
+        result.data[0][119] !== "M1-нови" ||
+        result.data[0][120] !== "M1-употр.") {
+        throw new Error("Invalid API data");
+    }
+
+    registrationRows = result.data;
+    return registrationRows;
+}
+
+
+// Find and display registrations
+function showRegistrations(rows, make, model) {
+    let newCars = 0;
+    let usedCarsCount = 0;
+    let found = false;
+
+    for (const row of rows) {
+        if (String(row[0]).trim().toUpperCase() === make &&
+            String(row[1]).trim().toUpperCase() === model &&
+            make !== "ОБЩО") {
+
+            const newText = String(row[119]).trim();
+            const usedText = String(row[120]).trim();
+            const newNumber = Number(newText);
+            const usedNumber = Number(usedText);
+
+            if (newText === "" || usedText === "" ||
+                !Number.isInteger(newNumber) || newNumber < 0 ||
+                !Number.isInteger(usedNumber) || usedNumber < 0) {
+                throw new Error("Invalid registration numbers");
+            }
+
+            newCars += newNumber;
+            usedCarsCount += usedNumber;
+            found = true;
+        }
+    }
+
+    if (!found) {
+        return false;
+    }
+
+    const total = newCars + usedCarsCount;
+
+    newCount.textContent = newCars;
+    usedCars.textContent = usedCarsCount;
+    totalRegistrations.textContent = total;
+
+    if (total > 0) {
+        const newShare = Math.round(newCars / total * 100);
+        newPercent.textContent = "Нови: " + newShare + "%";
+        usedPercent.textContent = "Употребявани: " + (100 - newShare) + "%";
+    }
+    else {
+        newPercent.textContent = "Нови: -%";
+        usedPercent.textContent = "Употребявани: -%";
+    }
+
+    return true;
+}
+
 
 //  --- 1.3 Search Event Listener ---
+searchVehicleButton.addEventListener("click", async function() {
+    const make = makeInput.value.trim().toUpperCase();
+    const model = modelInput.value.trim().toUpperCase();
+
+    newCount.textContent = "-";
+    usedCars.textContent = "-";
+    totalRegistrations.textContent = "-";
+    newPercent.textContent = "Нови: -%";
+    usedPercent.textContent = "Употребявани: -%";
+
+    if (make === "" || model === "") {
+        apiStatus.textContent = "Въведете марка и модел.";
+        return;
+    }
+
+    apiStatus.textContent = "Зареждане...";
+    searchVehicleButton.disabled = true;
+
+    try {
+        const rows = await loadRegistrations();
+        const found = showRegistrations(rows, make, model);
+
+        if (found) {
+            apiStatus.textContent = "Данните са заредени.";
+        }
+        else {
+            apiStatus.textContent = "Няма намерен модел.";
+        }
+    }
+    catch (error) {
+        console.error(error);
+        apiStatus.textContent = "Грешка при зареждане на данните.";
+    }
+    finally {
+        searchVehicleButton.disabled = false;
+    }
+});
 
 // ========================================
 // 2. РЕЗУЛТАТИ ОТ ОГЛЕДА
