@@ -47,28 +47,31 @@ function calculateFinancials(data) {
 function displayFinancialResults(data, financialResult) {
     resultDiscount.textContent = data.discount + " €";
     resultInspection.textContent = data.inspectionCost + " €";
-    
-    
+
     if (financialResult === null) {
-    resultRepair.textContent = "Няма въведена цена";
-    resultStatus.textContent = "Необходима е цена за ремонта";
-    return;
-}
-resultRepair.textContent = data.repairCost + " €" ;
-resultExpenses.textContent = financialResult.totalExpenses + " €";
-resultBalance.textContent = financialResult.balance + " €";
+        resultLabel.textContent = "Незавършена оценка";
+        resultRepair.textContent = "Няма въведена цена";
+        resultStatus.textContent = "Необходима е цена за ремонта";
+        return;
+    }
 
-   if (financialResult.balance < 0) { 
-    resultStatus.textContent = "Отстъпката не покрива разходите";
-    resultBox.classList.replace("result-pending", "resut-negative");
-   }
+    resultRepair.textContent = data.repairCost + " €";
+    resultExpenses.textContent = financialResult.totalExpenses + " €";
+    resultBalance.textContent = financialResult.balance + " €";
 
-   else if (financialResult.balance >0) {
-    resultStatus.textContent = "Отстъпката покрива разходите";
-    resultBox.classList.replace("result-pending", "result-positive");
-   } 
-   
+    if (financialResult.balance < 0) {
+        resultLabel.textContent = "Необходимо доплащане";
+        resultBalance.textContent = Math.abs(financialResult.balance) + " €";
+        resultStatus.textContent = "Отстъпката не покрива разходите";
+        resultBox.classList.replace("result-pending", "result-negative");
+    }
+    else if (financialResult.balance > 0) {
+        resultLabel.textContent = "Спестени средства";
+        resultStatus.textContent = "Отстъпката покрива разходите";
+        resultBox.classList.replace("result-pending", "result-positive");
+    }
     else {
+        resultLabel.textContent = "Без доплащане и спестяване";
         resultStatus.textContent = "Отстъпката покрива точно разходите.";
         resultBox.classList.replace("result-pending", "result-zero");
     }
