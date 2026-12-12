@@ -226,3 +226,15 @@ inspectionForm.addEventListener("submit", function(event) {
 });
 
 // --- 4.4 Initialization ---
+const savedInspectionData = localStorage.getItem("inspectionData");
+
+if (savedInspectionData !== null) {
+    const data = JSON.parse(savedInspectionData);
+
+    makeInput.value = data.make;
+    modelInput.value = data.model;
+    theMechanic.value = data.mechanicNotes;
+    discountInput.value = data.discount;
+    inspectionCostInput.value = data.inspectionCost;
+    overhaulCostInput.value = data.repairCost ?? "";
+}
