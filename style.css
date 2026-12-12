@@ -1,3 +1,4 @@
+/* Styles for all pages */
 body {
 font-family: "Times New Roman", Times, serif;
 background-color: AliceBlue;
@@ -60,7 +61,8 @@ section {
     color: lightblue;
 }
 
-.stats-grid {
+.stats-grid,
+.make-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 20px;
@@ -80,7 +82,9 @@ section {
     box-sizing: border-box;
 }
 
-#total-cost {
+#total-cost,
+#AI-recommendations,
+#search-vehicle {
     width: 100%;
     box-sizing: border-box;
     padding: 20px;
@@ -89,10 +93,9 @@ section {
     border-radius: 8px;
 }
 
-.make-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 20px;
+#total-cost {
+    background-color: #191970;
+    font-weight: bold;
 }
 
 .model-grid {
@@ -110,23 +113,7 @@ section {
     border-radius: 10px;
 }
 
-#AI-recommendations {
-    width: 100%;
-    box-sizing: border-box;
-    padding: 20px;
-    background-color: #263b71;
-    color: white;
-    border-radius: 8px;
-}
 
-#search-vehicle {
-    width: 100%;
-    box-sizing: border-box;
-    padding: 20px;
-    background-color: #263b71;
-    color: white;
-    border-radius: 8px;
-}
 
 #api-status {
     width: 100%;
@@ -170,4 +157,42 @@ section {
 .result-pending {
     background-color: #f1f3f5;
     color: #475569;
+}
+
+.page-nav {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 15px;
+}
+
+.nav-link,
+.nav-button {
+    color: #263b71;
+    text-decoration: none;
+}
+
+.nav-link {
+    font-weight: bold;
+}
+
+.nav-button {
+    border: 1px solid #263b71;
+    border-radius: 6px;
+    padding: 8px 12px;
+}
+
+.primary-link {
+    display: inline-block;
+    background-color: #191970;
+    color: white;
+    text-decoration: none;
+    padding: 10px 15px;
+    border-radius: 7px;
+    font-weight: bold;
+}
+
+.dark-mode .nav-link {
+    color: lightblue;
 }

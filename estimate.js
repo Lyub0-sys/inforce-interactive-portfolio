@@ -32,12 +32,18 @@ function calculateFinancials(data) {
     const discount = data.discount;
     const inspectionCost = data.inspectionCost;
     const repairCost = data.repairCost;
-    if (repairCost === null) {
-        return null
-    }
+if (repairCost === null) {
+    const availableForRepair = Math.round((discount - inspectionCost) * 100) / 100;
+
+    return {
+        pending: true,
+        availableForRepair: availableForRepair
+    };
+}
     const totalExpenses = Math.round((inspectionCost + repairCost) * 100) / 100;
     const balance = Math.round((discount - totalExpenses) * 100) / 100;
     return {
+        pending: false,
         balance: balance,
         totalExpenses: totalExpenses
     };
@@ -48,12 +54,14 @@ function displayFinancialResults(data, financialResult) {
     resultDiscount.textContent = data.discount + " €";
     resultInspection.textContent = data.inspectionCost + " €";
 
-    if (financialResult === null) {
-        resultLabel.textContent = "Незавършена оценка";
-        resultRepair.textContent = "Няма въведена цена";
-        resultStatus.textContent = "Необходима е цена за ремонта";
-        return;
-    }
+if (financialResult.pending === true) {
+    resultLabel.textContent = "Оставаща сума след огледа";
+    resultRepair.textContent = "Все още няма оферта";
+    resultExpenses.textContent = "Все още не са известни";
+    resultBalance.textContent = financialResult.availableForRepair + " €";
+    resultStatus.textContent = "Остава да уточните цената на ремонта.";
+    return;
+}
 
     resultRepair.textContent = data.repairCost + " €";
     resultExpenses.textContent = financialResult.totalExpenses + " €";
@@ -87,9 +95,9 @@ const resultExplanation = document.getElementById("result-explanation");
 
 // --- 3.2 Display Explanation ---
 function displayExplanation(financialResult) {
-    if(financialResult === null) {
-       resultExplanation.textContent = "Поискайте от механика оферта за ремонта, за да получите пълна финансова оценка.";
-       return;
+    if (financialResult.pending === true) {
+    resultExplanation.textContent = "Това е предварителна сметка без цената на ремонта. Поискайте оферта от сервиза, за да разберете дали отстъпката ще покрие всички разходи.";
+    return;
     }
     if(financialResult.balance < 0) {
       resultExplanation.textContent = "Необходими са още " + Math.abs(financialResult.balance) + " € за покриване на посочените разходи.";
