@@ -196,3 +196,12 @@ section {
 .dark-mode .nav-link {
     color: lightblue;
 }
+
+.dark-mode .nav-button {
+    color: lightblue;
+    border-color: lightblue;
+}
+
+.dark-mode section a {
+    color: lightblue;
+}

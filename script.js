@@ -9,25 +9,9 @@ const emptyMessage = document.getElementById("empty-message");
 const filterAll = document.getElementById("filter-all");
 const filterActive = document.getElementById("filter-active");
 const filterCompleted = document.getElementById("filter-completed");
-const themeToggle = document.getElementById("theme-toggle");
 
-    // Светъл и тъмен режим
-const savedTheme = localStorage.getItem("darkMode");
-if (savedTheme === "true") {
-    document.body.classList.add("dark-mode");
-    if (themeToggle) {
-        themeToggle.textContent = "Светъл режим";
-    }
-}
-themeToggle.addEventListener("click", function() {
-    document.body.classList.toggle("dark-mode");
-    if (document.body.classList.contains("dark-mode")) {
-        themeToggle.textContent = "Светъл режим";
-    } else {
-        themeToggle.textContent = "Тъмен режим";
-    }
-    localStorage.setItem("darkMode", document.body.classList.contains("dark-mode"));
-});
+
+
 
 // Филтриране на целите
 let currentFilter = "all";
