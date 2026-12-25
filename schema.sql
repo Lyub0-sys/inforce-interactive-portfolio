@@ -1,0 +1,5 @@
+CREATE TABLE vehicles (
+  id INTEGER PRIMARY KEY,
+  make TEXT NOT NULL,
+  model TEXT NOT NULL
+);
