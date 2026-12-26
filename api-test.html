@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>REST API Test</title>
+</head>
+
+<body>
+
+    <h1>REST API Test</h1>
+
+    <button id="test-api" type="button">Test API</button>
+    <label for="test-token">Test token:</label>
+    <input id="test-token" type="password" autocomplete="off">
+
+    <button id="test-post" type="button">Test POST</button>
+
+    <script>
+        const testButton = document.getElementById("test-api");
+        const testPostButton = document.getElementById("test-post");
+        const tokenInput = document.getElementById("test-token");
+
+        function testApi(options) {
+
+            return fetch("https://inforce-vehicle-records-api.lyubomir-l.workers.dev/vehicles", options)
+                .then(response => {
+                    console.log("HTTP status:", response.status);
+
+                    if (!response.ok) {
+                        throw new Error("HTTP " + response.status);
+                    }
+
+                    return response.json();
+                })
+                .then(data => {
+                    console.log("API response:", data);
+                })
+                .catch(error => {
+                    console.error(error);
+                });
+
+        }
+        testButton.addEventListener("click", function () {
+            testApi({ method: "GET" });
+        });
+        testPostButton.addEventListener("click", function () {
+    const token = tokenInput.value.trim();
+
+    if (!token) {
+        console.error("Test token is required");
+        return;
+    }
+
+    tokenInput.value = "";
+    testPostButton.disabled = true;
+
+    testApi({
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${token}`
+        },
+        body: JSON.stringify({
+            make: "Mazda",
+            model: "3"
+        })
+    }).finally(() => {
+        testPostButton.disabled = false;
+    });
+});
+    </script>
+
+</body>
+
+</html>
