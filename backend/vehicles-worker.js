@@ -20,6 +20,11 @@ export default {
         if (origin !== null) {
             headers["Access-Control-Allow-Origin"] = origin;
         }
+        if (url.pathname === "/vehicles" && request.method === "OPTIONS") {
+            headers["Access-Control-Allow-Methods"] = "GET, POST, OPTIONS";
+            headers["Access-Control-Allow-Headers"] = "Content-Type, Authorization";
+            return new Response(null, { status: 204, headers });
+        }
         if (url.pathname === "/vehicles" && request.method === "GET") {
             const result = await env.DB
                 .prepare("SELECT id, make, model FROM vehicles")
@@ -28,6 +33,13 @@ export default {
             return Response.json(result.results, { headers });
         }
         if (url.pathname === "/vehicles" && request.method === "POST") {
+            const authorization = request.headers.get("Authorization");
+
+            if (!env.VEHICLES_TEST_TOKEN ||
+                authorization !== `Bearer ${env.VEHICLES_TEST_TOKEN}`) {
+                headers["WWW-Authenticate"] = "Bearer";
+                return new Response("Unauthorized", { status: 401, headers });
+            }
             let body;
             try {
                 body = await request.json();
