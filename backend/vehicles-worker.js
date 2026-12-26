@@ -1,5 +1,5 @@
 export default {
-    async fetch(request, env, ctx) {
+    async fetch(request, env) {
         const url = new URL(request.url);
         // CORS
         const origin = request.headers.get("Origin");
@@ -27,7 +27,35 @@ export default {
 
             return Response.json(result.results, { headers });
         }
-
+        if (url.pathname === "/vehicles" && request.method === "POST") {
+            let body;
+            try {
+                body = await request.json();
+            } catch (error) {
+                return new Response("Invalid JSON", { status: 400, headers });
+            }
+            if (!body || !body.make || !body.model) {
+                return new Response("Missing make or model", { status: 400, headers });
+            }
+            if (typeof body.make !== "string" || typeof body.model !== "string") {
+                return new Response("Make and model must be strings", { status: 400, headers });
+            }
+            const make = body.make.trim();
+            const model = body.model.trim();
+            if (make === "" || model === "") {
+                return new Response("Make and model cannot be empty", { status: 400, headers });
+            }
+            const result = await env.DB
+                .prepare("INSERT INTO vehicles (make, model) VALUES (?, ?)")
+                .bind(make, model)
+                .run();
+            const vehicle = {
+                id: result.meta.last_row_id,
+                make: make,
+                model: model
+            };
+            return Response.json(vehicle, { status: 201, headers });
+        }
         return new Response("Not found", { status: 404, headers });
     }
 };
