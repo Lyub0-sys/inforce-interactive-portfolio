@@ -15,15 +15,17 @@
     <input id="test-token" type="password" autocomplete="off">
 
     <button id="test-post" type="button">Test POST</button>
+    <button id="test-put" type="button">Test PUT</button>
 
     <script>
         const testButton = document.getElementById("test-api");
         const testPostButton = document.getElementById("test-post");
+        const testPutButton = document.getElementById("test-put");
         const tokenInput = document.getElementById("test-token");
 
-        function testApi(options) {
+        function testApi(options, path = "/vehicles") {
 
-            return fetch("https://inforce-vehicle-records-api.lyubomir-l.workers.dev/vehicles", options)
+            return fetch("https://inforce-vehicle-records-api.lyubomir-l.workers.dev" + path, options)
                 .then(response => {
                     console.log("HTTP status:", response.status);
 
@@ -44,31 +46,56 @@
         testButton.addEventListener("click", function () {
             testApi({ method: "GET" });
         });
+        testPutButton.addEventListener("click", function () {
+            const token = tokenInput.value.trim();
+
+            if (!token) {
+                console.error("Test token is required");
+                return;
+            }
+
+            tokenInput.value = "";
+            testPutButton.disabled = true;
+
+            testApi({
+                method: "PUT",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": `Bearer ${token}`
+                },
+                body: JSON.stringify({
+                    make: "Mazda",
+                    model: "CX-5"
+                })
+            }, "/vehicles/25").finally(() => {
+                testPutButton.disabled = false;
+            });
+        });
         testPostButton.addEventListener("click", function () {
-    const token = tokenInput.value.trim();
+            const token = tokenInput.value.trim();
 
-    if (!token) {
-        console.error("Test token is required");
-        return;
-    }
+            if (!token) {
+                console.error("Test token is required");
+                return;
+            }
 
-    tokenInput.value = "";
-    testPostButton.disabled = true;
+            tokenInput.value = "";
+            testPostButton.disabled = true;
 
-    testApi({
-        method: "POST",
-        headers: {
-            "Content-Type": "application/json",
-            "Authorization": `Bearer ${token}`
-        },
-        body: JSON.stringify({
-            make: "Mazda",
-            model: "3"
-        })
-    }).finally(() => {
-        testPostButton.disabled = false;
-    });
-});
+            testApi({
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": `Bearer ${token}`
+                },
+                body: JSON.stringify({
+                    make: "Mazda",
+                    model: "3"
+                })
+            }).finally(() => {
+                testPostButton.disabled = false;
+            });
+        });
     </script>
 
 </body>
