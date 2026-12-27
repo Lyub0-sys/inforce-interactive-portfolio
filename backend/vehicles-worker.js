@@ -1,6 +1,7 @@
 export default {
     async fetch(request, env) {
         const url = new URL(request.url);
+        const vehicleMatch = url.pathname.match(/^\/vehicles\/([1-9]\d*)$/);
         // CORS
         const origin = request.headers.get("Origin");
 
@@ -20,8 +21,8 @@ export default {
         if (origin !== null) {
             headers["Access-Control-Allow-Origin"] = origin;
         }
-        if (url.pathname === "/vehicles" && request.method === "OPTIONS") {
-            headers["Access-Control-Allow-Methods"] = "GET, POST, OPTIONS";
+        if ((url.pathname === "/vehicles" || vehicleMatch !== null) && request.method === "OPTIONS") {
+            headers["Access-Control-Allow-Methods"] = "GET, POST, PUT, OPTIONS";
             headers["Access-Control-Allow-Headers"] = "Content-Type, Authorization";
             return new Response(null, { status: 204, headers });
         }
@@ -32,7 +33,7 @@ export default {
 
             return Response.json(result.results, { headers });
         }
-        if (url.pathname === "/vehicles" && request.method === "POST") {
+        if ((url.pathname === "/vehicles" && request.method === "POST") || (vehicleMatch !== null && request.method === "PUT")) {
             const authorization = request.headers.get("Authorization");
 
             if (!env.VEHICLES_TEST_TOKEN ||
@@ -56,6 +57,23 @@ export default {
             const model = body.model.trim();
             if (make === "" || model === "") {
                 return new Response("Make and model cannot be empty", { status: 400, headers });
+            }
+            if (request.method === "PUT") {
+                const id = Number(vehicleMatch[1]);
+
+                if (!Number.isSafeInteger(id)) {
+                    return new Response("Invalid vehicle id", { status: 400, headers });
+                }
+                const result = await env.DB
+                    .prepare("UPDATE vehicles SET make = ?, model = ? WHERE id = ?")
+                    .bind(make, model, id)
+                    .run();
+
+                if (result.meta.changes === 0) {
+                    return new Response("Vehicle not found", { status: 404, headers });
+                }
+
+                return Response.json({ id: id, make: make, model: model }, { status: 200, headers });
             }
             const result = await env.DB
                 .prepare("INSERT INTO vehicles (make, model) VALUES (?, ?)")
