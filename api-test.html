@@ -17,11 +17,17 @@
     <button id="test-post" type="button">Test POST</button>
     <button id="test-put" type="button">Test PUT</button>
 
+    <button id="test-delete" type="button">Test DELETE</button>
+    <label for="delete-id">Delete ID:</label>
+    <input id="delete-id" type="text">
+
     <script>
         const testButton = document.getElementById("test-api");
         const testPostButton = document.getElementById("test-post");
         const testPutButton = document.getElementById("test-put");
         const tokenInput = document.getElementById("test-token");
+        const testDeleteButton = document.getElementById("test-delete");
+        const deleteIdInput = document.getElementById("delete-id");
 
         function testApi(options, path = "/vehicles") {
 
@@ -94,6 +100,29 @@
                 })
             }).finally(() => {
                 testPostButton.disabled = false;
+            });
+        });
+        testDeleteButton.addEventListener("click", function () {
+            const token = tokenInput.value.trim();
+            const vehicleId = deleteIdInput.value.trim();
+            if (!token) {
+                console.error("Test token is required");
+                return;
+            }
+            if (vehicleId.match(/^[1-9]\d*$/) === null) {
+                console.error("Vehicle ID is required for deletion");
+                return;
+            }
+            tokenInput.value = "";
+            testDeleteButton.disabled = true;
+
+            testApi({
+                method: "DELETE",
+                headers: {
+                    "Authorization": `Bearer ${token}`
+                }
+            }, `/vehicles/${vehicleId}`).finally(() => {
+                testDeleteButton.disabled = false;
             });
         });
     </script>
