@@ -22,7 +22,7 @@ export default {
             headers["Access-Control-Allow-Origin"] = origin;
         }
         if ((url.pathname === "/vehicles" || vehicleMatch !== null) && request.method === "OPTIONS") {
-            headers["Access-Control-Allow-Methods"] = "GET, POST, PUT, OPTIONS";
+            headers["Access-Control-Allow-Methods"] = "GET, POST, PUT, DELETE, OPTIONS";
             headers["Access-Control-Allow-Headers"] = "Content-Type, Authorization";
             return new Response(null, { status: 204, headers });
         }
@@ -33,13 +33,28 @@ export default {
 
             return Response.json(result.results, { headers });
         }
-        if ((url.pathname === "/vehicles" && request.method === "POST") || (vehicleMatch !== null && request.method === "PUT")) {
+        if ((url.pathname === "/vehicles" && request.method === "POST") || (vehicleMatch !== null && request.method === "PUT") ||
+            (vehicleMatch !== null && request.method === "DELETE")) {
             const authorization = request.headers.get("Authorization");
 
             if (!env.VEHICLES_TEST_TOKEN ||
                 authorization !== `Bearer ${env.VEHICLES_TEST_TOKEN}`) {
                 headers["WWW-Authenticate"] = "Bearer";
                 return new Response("Unauthorized", { status: 401, headers });
+            }
+            if (vehicleMatch !== null && request.method === "DELETE") {
+                const vehicleId = Number(vehicleMatch[1]);
+                if (!Number.isSafeInteger(vehicleId)) {
+                    return new Response("Invalid vehicle id", { status: 400, headers });
+                }
+                const deleteResult = await env.DB
+                    .prepare("DELETE FROM vehicles WHERE id = ?")
+                    .bind(vehicleId)
+                    .run();
+                if (deleteResult.meta.changes === 0) {
+                    return new Response("Vehicle not found", { status: 404, headers });
+                }
+                return Response.json({ message: "Vehicle deleted successfully" }, { status: 200, headers });
             }
             let body;
             try {
