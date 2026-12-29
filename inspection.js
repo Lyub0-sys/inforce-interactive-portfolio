@@ -5,6 +5,8 @@
 
 const makeInput = document.getElementById("make");
 const modelInput = document.getElementById("model");
+const makeOptionsDatalist = document.getElementById("make-options");
+const modelOptionsDatalist = document.getElementById("model-options");
 const searchVehicleButton = document.getElementById("search-vehicle");
 const apiStatus = document.getElementById("api-status");
 const newCount = document.getElementById("new-count");
@@ -100,7 +102,41 @@ function showRegistrations(rows, make, model) {
 
 
 //  --- 1.3 Search Event Listener ---
-searchVehicleButton.addEventListener("click", async function() {
+makeInput.addEventListener("input", function () {
+    console.log(makeInput.value);
+    modelInput.value = "";
+});
+modelInput.addEventListener("input", function () {
+    console.log(modelInput.value);
+});
+function addDataListOption(datalistElement, optionValue) {
+    const option = document.createElement("option");
+    option.value = optionValue
+    datalistElement.appendChild(option);
+};
+function collectMakes(rows) {
+    const makes = [];
+
+    for (const row of rows) {
+        const make = row[0].trim().toUpperCase();
+
+        if (!makes.includes(make) && make !== "" && make !== "ОБЩО"
+            && (Number(row[119]) > 0 || Number(row[120]) > 0)) {
+            makes.push(make);
+        }
+    }
+    return makes;
+}
+function populateMakeOptions(rows) {
+    const makes = collectMakes(rows);
+
+    makeOptionsDatalist.textContent = "";
+    for (const make of makes) {
+        addDataListOption(makeOptionsDatalist, make)
+    }
+}
+
+searchVehicleButton.addEventListener("click", async function () {
     const make = makeInput.value.trim().toUpperCase();
     const model = modelInput.value.trim().toUpperCase();
 
@@ -158,11 +194,11 @@ const overhaulCostInput = document.getElementById("overhaul-cost");
 // --- 3.2 Form Validation - validateForm() ---
 
 function validateForm() {
-    if (discountInput.value ==="") {
+    if (discountInput.value === "") {
         formError.textContent = "Pleace enter a discount value";
         return false;
     }
-    if (inspectionCostInput.value ==="") {
+    if (inspectionCostInput.value === "") {
         formError.textContent = "Please enter an inspection cost";
         return false;
     }
@@ -210,14 +246,14 @@ function collectFormData() {
 
 // --- 4.3 Submission Event Listener ---
 
-inspectionForm.addEventListener("submit", function(event) {
+inspectionForm.addEventListener("submit", function (event) {
     event.preventDefault();
 
     // Call validateForm() from Section 3.2 and check its result
     if (validateForm()) {
         console.log("Form submitted");
 
-    // Call collectFormData() from Section 4.2 and store the returned object
+        // Call collectFormData() from Section 4.2 and store the returned object
         const formData = collectFormData();
         console.log(formData);
         localStorage.setItem("inspectionData", JSON.stringify(formData));
@@ -238,3 +274,19 @@ if (savedInspectionData !== null) {
     inspectionCostInput.value = data.inspectionCost;
     overhaulCostInput.value = data.repairCost ?? "";
 }
+async function initializeMakeOptions() {
+    searchVehicleButton.disabled = true;
+    try {
+        populateMakeOptions(await loadRegistrations());
+        apiStatus.textContent = "Списъкът с марки е зареден.";
+    }
+    catch (error) {
+        console.error(error);
+        apiStatus.textContent = "Грешка при зареждане на марките.";
+    }
+    finally {
+        searchVehicleButton.disabled = false;
+    }
+}
+
+initializeMakeOptions();
