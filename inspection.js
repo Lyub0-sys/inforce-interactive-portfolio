@@ -103,11 +103,13 @@ function showRegistrations(rows, make, model) {
 
 //  --- 1.3 Search Event Listener ---
 makeInput.addEventListener("input", function () {
-    console.log(makeInput.value);
     modelInput.value = "";
+    clearRegistrationResults();
+    updateModelOptions();
 });
+
 modelInput.addEventListener("input", function () {
-    console.log(modelInput.value);
+    clearRegistrationResults();
 });
 function addDataListOption(datalistElement, optionValue) {
     const option = document.createElement("option");
@@ -129,22 +131,53 @@ function collectMakes(rows) {
 }
 function populateMakeOptions(rows) {
     const makes = collectMakes(rows);
-
     makeOptionsDatalist.textContent = "";
     for (const make of makes) {
         addDataListOption(makeOptionsDatalist, make)
     }
 }
+function collectModels(rows, make) {
+    const models = [];
 
-searchVehicleButton.addEventListener("click", async function () {
+    for (const row of rows) {
+        const rowMake = row[0].trim().toUpperCase();
+
+        if (rowMake === make && make !== "" && make !== "ОБЩО"
+            && (Number(row[120]) > 0 || row[119] > 0)) {
+            models.push(row[1]);
+        }
+    }
+    return models;
+}
+function populateModelOptions(rows, make) {
+    const models = collectModels(rows, make);
+    modelOptionsDatalist.textContent = "";
+    for (const model of models) {
+        addDataListOption(modelOptionsDatalist, model);
+    }
+}
+function updateModelOptions() {
     const make = makeInput.value.trim().toUpperCase();
-    const model = modelInput.value.trim().toUpperCase();
 
+    if (registrationRows !== null) {
+        populateModelOptions(registrationRows, make);
+    }
+}
+function clearRegistrationResults() {
     newCount.textContent = "-";
     usedCars.textContent = "-";
     totalRegistrations.textContent = "-";
     newPercent.textContent = "Нови: -%";
     usedPercent.textContent = "Употребявани: -%";
+    if (registrationRows !== null) {
+        apiStatus.textContent = "Изберете марка и модел и проверете регистрациите.";
+    }
+}
+searchVehicleButton.addEventListener("click", async function () {
+    const make = makeInput.value.trim().toUpperCase();
+    const model = modelInput.value.trim().toUpperCase();
+    clearRegistrationResults();
+
 
     if (make === "" || model === "") {
         apiStatus.textContent = "Въведете марка и модел.";
@@ -278,6 +311,7 @@ async function initializeMakeOptions() {
     searchVehicleButton.disabled = true;
     try {
         populateMakeOptions(await loadRegistrations());
+        updateModelOptions();
         apiStatus.textContent = "Списъкът с марки е зареден.";
     }
     catch (error) {
