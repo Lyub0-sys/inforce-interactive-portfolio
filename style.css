@@ -82,6 +82,7 @@ section {
     box-sizing: border-box;
 }
 
+#load-vehicle,
 #total-cost,
 #AI-recommendations,
 #search-vehicle {
